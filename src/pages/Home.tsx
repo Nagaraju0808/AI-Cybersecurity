@@ -17,7 +17,7 @@ export function Home() {
   const quiz = lastQuiz(store)
   const away = s.status !== 'active'
   const back = s.resumeOn && s.resumeOn <= iso(now)
-  // If he stopped in the middle of an unfinished lesson, go back to that place.
+  // If the learner stopped in the middle of an unfinished lesson, go back to that place.
   const placed = s.lastDay && !done.has(s.lastDay) ? s.lastDay : null
   const show = placed ?? n
   const lesson = show ? day(show) : null

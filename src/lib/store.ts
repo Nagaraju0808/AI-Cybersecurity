@@ -156,7 +156,7 @@ export class Store {
     const key = `${t}/${id}`
     if (data?.length) {
       const latest = this.recs.get(key)!
-      // If he typed more while this was being sent, keep the newer text and send it next.
+      // If the learner typed more while this was being sent, keep the newer text and send it next.
       if (latest.row === sent.row) this.put(t, latest.row, data[0].rev, false)
       else { this.put(t, latest.row, data[0].rev, true); this.again = true }
       return
