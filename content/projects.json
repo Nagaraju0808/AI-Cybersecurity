@@ -1,0 +1,55 @@
+[
+ {
+  "id": "p1",
+  "title": "AI intrusion detection system",
+  "about": "A program that learns what normal network traffic looks like and shows an alert when something unusual appears.",
+  "days": [
+   118,
+   119,
+   120,
+   121,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191
+  ]
+ },
+ {
+  "id": "p2",
+  "title": "AI red team testing tool",
+  "about": "A tool that sends safe test prompts to your own chatbot, checks the replies and writes a report.",
+  "days": [
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198
+  ]
+ },
+ {
+  "id": "p3",
+  "title": "AI helper for scan results",
+  "about": "A helper that reads a scan file from your own lab, explains the findings in simple words and suggests fixes.",
+  "days": [
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205
+  ]
+ }
+]

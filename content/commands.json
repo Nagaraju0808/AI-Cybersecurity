@@ -1,0 +1,192 @@
+[
+ {
+  "command": "pwd",
+  "does": "Show the folder you are in",
+  "day": 1
+ },
+ {
+  "command": "whoami",
+  "does": "Show your username",
+  "day": 1
+ },
+ {
+  "command": "date",
+  "does": "Show the date and time",
+  "day": 1
+ },
+ {
+  "command": "uname -a",
+  "does": "Show facts about the system",
+  "day": 1
+ },
+ {
+  "command": "ls",
+  "does": "List files and folders",
+  "day": 1
+ },
+ {
+  "command": "clear",
+  "does": "Clean the screen",
+  "day": 1
+ },
+ {
+  "command": "echo \"text\" > file.txt",
+  "does": "Write text into a file and replace what was there",
+  "day": 1
+ },
+ {
+  "command": "cat file.txt",
+  "does": "Show what is inside a file",
+  "day": 1
+ },
+ {
+  "command": "cd folder",
+  "does": "Go into a folder",
+  "day": 2
+ },
+ {
+  "command": "cd ..",
+  "does": "Go up one folder",
+  "day": 2
+ },
+ {
+  "command": "cd ~",
+  "does": "Go to your home folder",
+  "day": 2
+ },
+ {
+  "command": "cd -",
+  "does": "Go back to the last folder",
+  "day": 2
+ },
+ {
+  "command": "ls -la",
+  "does": "List everything, with details and hidden files",
+  "day": 2
+ },
+ {
+  "command": "ls -R",
+  "does": "List a folder and every folder inside it",
+  "day": 2
+ },
+ {
+  "command": "mkdir folder",
+  "does": "Make a folder",
+  "day": 2
+ },
+ {
+  "command": "mkdir -p a/b/c",
+  "does": "Make a folder, and any missing parent folders",
+  "day": 2
+ },
+ {
+  "command": "rmdir folder",
+  "does": "Remove an empty folder",
+  "day": 2
+ },
+ {
+  "command": "touch file.txt",
+  "does": "Make an empty file",
+  "day": 3
+ },
+ {
+  "command": "echo \"text\" >> file.txt",
+  "does": "Add a line to the end of a file",
+  "day": 3
+ },
+ {
+  "command": "cp file.txt copy.txt",
+  "does": "Copy a file",
+  "day": 3
+ },
+ {
+  "command": "cp -r folder copy",
+  "does": "Copy a folder and everything in it",
+  "day": 3
+ },
+ {
+  "command": "mv old.txt new.txt",
+  "does": "Rename or move a file",
+  "day": 3
+ },
+ {
+  "command": "rm -i file.txt",
+  "does": "Delete a file, and ask first. There is no undo",
+  "day": 3
+ },
+ {
+  "command": "nano file.txt",
+  "does": "Write or change a text file",
+  "day": 3
+ },
+ {
+  "command": "ls -l file.txt",
+  "does": "Show the permissions of a file",
+  "day": 4
+ },
+ {
+  "command": "chmod u+x script.sh",
+  "does": "Let the owner run a script",
+  "day": 4
+ },
+ {
+  "command": "chmod go-rwx file.txt",
+  "does": "Make a file private to you",
+  "day": 4
+ },
+ {
+  "command": "sudo command",
+  "does": "Run one command as the administrator",
+  "day": 4
+ },
+ {
+  "command": "./script.sh",
+  "does": "Run a script in this folder",
+  "day": 4
+ },
+ {
+  "command": "ps",
+  "does": "Show your own processes",
+  "day": 5
+ },
+ {
+  "command": "ps aux",
+  "does": "Show every process",
+  "day": 5
+ },
+ {
+  "command": "top",
+  "does": "Live view of processes. Press q to leave",
+  "day": 5
+ },
+ {
+  "command": "df -h /",
+  "does": "Show free disk space",
+  "day": 5
+ },
+ {
+  "command": "free -h",
+  "does": "Show memory",
+  "day": 5
+ },
+ {
+  "command": "pgrep -a name",
+  "does": "Find a process by its name",
+  "day": 5
+ },
+ {
+  "command": "kill PID",
+  "does": "Ask one process to stop",
+  "day": 5
+ },
+ {
+  "command": "python3 file.py",
+  "does": "Run a Python program",
+  "day": 6
+ },
+ {
+  "command": "python3 --version",
+  "does": "Show the Python version",
+  "day": 6
+ }
+]

@@ -1,0 +1,300 @@
+{
+ "months": [
+  {
+   "month": 1,
+   "title": "First look at everything",
+   "first": 1,
+   "last": 30,
+   "aim": "By Day 30 you have a small tool that shows suspicious network records."
+  },
+  {
+   "month": 2,
+   "title": "Ethical hacking basics",
+   "first": 31,
+   "last": 58,
+   "aim": "By Day 58 you can scan your own lab, rate weaknesses and write small security scripts."
+  },
+  {
+   "month": 3,
+   "title": "Web security",
+   "first": 59,
+   "last": 93,
+   "aim": "By Day 93 you can test a practice website and write a full security report."
+  },
+  {
+   "month": 4,
+   "title": "AI and machine learning",
+   "first": 94,
+   "last": 121,
+   "aim": "By Day 121 you have the first version of Project 1, an AI intrusion detection system."
+  },
+  {
+   "month": 5,
+   "title": "AI security",
+   "first": 122,
+   "last": 149,
+   "aim": "By Day 149 you have a practice chatbot of your own and know its main risks."
+  },
+  {
+   "month": 6,
+   "title": "AI red teaming",
+   "first": 150,
+   "last": 184,
+   "aim": "By Day 184 you have the first version of Project 2, an AI testing tool. You test only your own chatbot in this month."
+  },
+  {
+   "month": 7,
+   "title": "Finish the projects",
+   "first": 185,
+   "last": 212,
+   "aim": "By Day 212 you have three finished projects on GitHub. You keep sending 2 or more applications a week."
+  },
+  {
+   "month": 8,
+   "title": "Job preparation",
+   "first": 213,
+   "last": 240,
+   "aim": "By Day 240 you have a finished resume, interview practice and at least 20 tracked applications."
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "month": 1,
+   "title": "Kali Linux and Python basics",
+   "first": 1,
+   "last": 7
+  },
+  {
+   "week": 2,
+   "month": 1,
+   "title": "Networking and finding information",
+   "first": 8,
+   "last": 14
+  },
+  {
+   "week": 3,
+   "month": 1,
+   "title": "Ethical hacking and web security",
+   "first": 15,
+   "last": 21
+  },
+  {
+   "week": 4,
+   "month": 1,
+   "title": "AI and cybersecurity",
+   "first": 22,
+   "last": 30
+  },
+  {
+   "week": 5,
+   "month": 2,
+   "title": "Stronger Linux and networking",
+   "first": 31,
+   "last": 37
+  },
+  {
+   "week": 6,
+   "month": 2,
+   "title": "Scanning a practice machine",
+   "first": 38,
+   "last": 44
+  },
+  {
+   "week": 7,
+   "month": 2,
+   "title": "Finding and rating weaknesses",
+   "first": 45,
+   "last": 51
+  },
+  {
+   "week": 8,
+   "month": 2,
+   "title": "Python for security",
+   "first": 52,
+   "last": 58
+  },
+  {
+   "week": 9,
+   "month": 3,
+   "title": "Web testing tools",
+   "first": 59,
+   "last": 65
+  },
+  {
+   "week": 10,
+   "month": 3,
+   "title": "SQL injection",
+   "first": 66,
+   "last": 72
+  },
+  {
+   "week": 11,
+   "month": 3,
+   "title": "Cross-site scripting (XSS)",
+   "first": 73,
+   "last": 79
+  },
+  {
+   "week": 12,
+   "month": 3,
+   "title": "Login, access control and APIs",
+   "first": 80,
+   "last": 86
+  },
+  {
+   "week": 13,
+   "month": 3,
+   "title": "Full practice test",
+   "first": 87,
+   "last": 93
+  },
+  {
+   "week": 14,
+   "month": 4,
+   "title": "Working with data",
+   "first": 94,
+   "last": 100
+  },
+  {
+   "week": 15,
+   "month": 4,
+   "title": "Classification",
+   "first": 101,
+   "last": 107
+  },
+  {
+   "week": 16,
+   "month": 4,
+   "title": "Finding unusual traffic",
+   "first": 108,
+   "last": 114
+  },
+  {
+   "week": 17,
+   "month": 4,
+   "title": "Language AI and Project 1",
+   "first": 115,
+   "last": 121
+  },
+  {
+   "week": 18,
+   "month": 5,
+   "title": "How chatbots work and what can go wrong",
+   "first": 122,
+   "last": 128
+  },
+  {
+   "week": 19,
+   "month": 5,
+   "title": "Prompt injection and jailbreaks",
+   "first": 129,
+   "last": 135
+  },
+  {
+   "week": 20,
+   "month": 5,
+   "title": "Data leaks and RAG",
+   "first": 136,
+   "last": 142
+  },
+  {
+   "week": 21,
+   "month": 5,
+   "title": "AI agents",
+   "first": 143,
+   "last": 149
+  },
+  {
+   "week": 22,
+   "month": 6,
+   "title": "Known attacks on AI",
+   "first": 150,
+   "last": 156
+  },
+  {
+   "week": 23,
+   "month": 6,
+   "title": "Garak and Promptfoo",
+   "first": 157,
+   "last": 163
+  },
+  {
+   "week": 24,
+   "month": 6,
+   "title": "PyRIT",
+   "first": 164,
+   "last": 170
+  },
+  {
+   "week": 25,
+   "month": 6,
+   "title": "Poisoned data and trick inputs",
+   "first": 171,
+   "last": 177
+  },
+  {
+   "week": 26,
+   "month": 6,
+   "title": "AI security report and Project 2",
+   "first": 178,
+   "last": 184
+  },
+  {
+   "week": 27,
+   "month": 7,
+   "title": "Project 1, AI intrusion detection system",
+   "first": 185,
+   "last": 191
+  },
+  {
+   "week": 28,
+   "month": 7,
+   "title": "Project 2, AI red team testing tool",
+   "first": 192,
+   "last": 198
+  },
+  {
+   "week": 29,
+   "month": 7,
+   "title": "Project 3, AI helper for scan results",
+   "first": 199,
+   "last": 205
+  },
+  {
+   "week": 30,
+   "month": 7,
+   "title": "Portfolio",
+   "first": 206,
+   "last": 212
+  },
+  {
+   "week": 31,
+   "month": 8,
+   "title": "Resume and profiles",
+   "first": 213,
+   "last": 219
+  },
+  {
+   "week": 32,
+   "month": 8,
+   "title": "Interview questions",
+   "first": 220,
+   "last": 226
+  },
+  {
+   "week": 33,
+   "month": 8,
+   "title": "Mock interviews",
+   "first": 227,
+   "last": 233
+  },
+  {
+   "week": 34,
+   "month": 8,
+   "title": "Applications and next steps",
+   "first": 234,
+   "last": 240
+  }
+ ]
+}

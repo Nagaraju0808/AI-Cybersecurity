@@ -1,0 +1,120 @@
+{
+ "titles": [
+  "Junior Penetration Tester",
+  "VAPT Analyst",
+  "Security Analyst",
+  "SOC Analyst",
+  "Application Security Intern"
+ ],
+ "longTerm": "AI Red Team Engineer is the long-term goal, because it is rarely a fresher job.",
+ "resume": [
+  {
+   "id": "resume-1",
+   "text": "One page only"
+  },
+  {
+   "id": "resume-2",
+   "text": "Name, phone, email, city, GitHub and LinkedIn at the top"
+  },
+  {
+   "id": "resume-3",
+   "text": "A two-line summary that matches the job"
+  },
+  {
+   "id": "resume-4",
+   "text": "Skills you can explain and show, not a long list"
+  },
+  {
+   "id": "resume-5",
+   "text": "Three projects, each with a GitHub link"
+  },
+  {
+   "id": "resume-6",
+   "text": "Each project point says what you did, how, and the measured result"
+  },
+  {
+   "id": "resume-7",
+   "text": "Education, with your degree, college and year"
+  },
+  {
+   "id": "resume-8",
+   "text": "No false claims about experience, marks or results"
+  },
+  {
+   "id": "resume-9",
+   "text": "Spelling checked by you and by one other person"
+  },
+  {
+   "id": "resume-10",
+   "text": "Saved as a PDF with your name in the file name"
+  }
+ ],
+ "interview": [
+  {
+   "topic": "Networking",
+   "day": 220,
+   "questions": [
+    "What is the difference between TCP and UDP?",
+    "What happens when you open a website?",
+    "What is a private IP address?",
+    "What does DNS do?",
+    "What is a port?"
+   ]
+  },
+  {
+   "topic": "Linux",
+   "day": 221,
+   "questions": [
+    "What do r, w and x mean on a file and on a folder?",
+    "What does sudo do, and when should you avoid it?",
+    "What is the difference between a program and a process?",
+    "How do you check free disk space and memory?",
+    "What is the difference between a full path and a short path?"
+   ]
+  },
+  {
+   "topic": "Web security",
+   "day": 222,
+   "questions": [
+    "What is SQL injection, and how do you stop it?",
+    "What is the difference between reflected and stored XSS?",
+    "What do session cookies do?",
+    "What is broken access control?",
+    "What goes into a security report?"
+   ]
+  },
+  {
+   "topic": "Python",
+   "day": 223,
+   "questions": [
+    "What is the difference between a list and a dictionary?",
+    "How do you handle an error in Python?",
+    "How do you read a file line by line?",
+    "Why should you check user input?",
+    "What is a function, and why use one?"
+   ]
+  },
+  {
+   "topic": "Machine learning",
+   "day": 224,
+   "questions": [
+    "What is the difference between supervised and unsupervised learning?",
+    "Why do we split data into training and test sets?",
+    "Why can accuracy mislead?",
+    "What are precision and recall?",
+    "What is a false alarm, and why does it matter in security?"
+   ]
+  },
+  {
+   "topic": "AI security",
+   "day": 225,
+   "questions": [
+    "What is prompt injection?",
+    "What is the difference between direct and indirect prompt injection?",
+    "What is a jailbreak?",
+    "How can a chatbot leak private data?",
+    "Why should an AI agent have limited permissions?"
+   ]
+  }
+ ]
+}
