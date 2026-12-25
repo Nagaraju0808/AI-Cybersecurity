@@ -9,6 +9,10 @@ import type { Plugin } from 'vite'
 const root = resolve(import.meta.dirname, '..', 'content')
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+const LABELS: Record<string, string> = {
+  bash: 'Command', python: 'Python', sql: 'SQL', html: 'HTML', js: 'JavaScript', json: 'JSON', yaml: 'YAML', http: 'Request',
+  powershell: 'Windows PowerShell', prompt: 'Prompt', template: 'Template to copy',
+}
 const marked = new Marked({
   renderer: {
     code({ text, lang = '' }) {
@@ -18,8 +22,8 @@ const marked = new Marked({
       const pre = `<pre tabindex="0"><code>${esc(text)}</code></pre>`
       if (kind === 'output')
         return `<figure class="code output"><figcaption>${info.includes('varies') ? 'Example output. Yours will be different' : 'Expected output'}</figcaption>${pre}</figure>`
-      if (kind === 'bash' || kind === 'python') {
-        const label = file ? `File: ${file}` : kind === 'bash' ? 'Command' : 'Python'
+      if (LABELS[kind] || file) {
+        const label = file ? `File: ${file}` : LABELS[kind]
         return `<figure class="code"><figcaption>${label}<button type="button" data-copy>Copy</button></figcaption>${pre}</figure>`
       }
       return `<figure class="code plain">${pre}</figure>`
@@ -30,7 +34,7 @@ const html = (md: string) =>
   (marked.parse(md) as string).replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>')
 
 const SECTIONS: Record<string, string> = {
-  Explanation: 'explanation', Commands: 'commands', Practice: 'practice',
+  Explanation: 'explanation', Commands: 'commands', Examples: 'commands', Practice: 'practice',
   'Python practice': 'python', 'AI practice': 'python', 'Common errors': 'errors',
 }
 
@@ -39,6 +43,8 @@ function read(path: string) {
   if (!head) throw new Error(`${path}: the block between the --- lines is missing`)
   return { meta: parse(head), body }
 }
+/** An output block that holds nothing, only question marks or one word in capitals: the writer has not pasted the output yet. */
+const UNFINISHED = /^```output[^\n]*\n\s*(?:\?+|[A-Z_]{4,})?\s*\n?```$/m
 /** Cuts Markdown at each "## " heading, but not inside code blocks. */
 function cut(body: string) {
   const parts: { title: string; md: string }[] = []
@@ -54,9 +60,12 @@ function cut(body: string) {
 export function readLesson(file: string) {
   const { meta, body } = read(resolve(root, 'days', file))
   const fail = (m: string) => { throw new Error(`content/days/${file}: ${m}`) }
+  if (UNFINISHED.test(body)) fail('an output block still has a placeholder in it. Run the command and paste the real output')
   const parts = cut(body)
   for (const p of parts) if (!SECTIONS[p.title]) fail(`unknown section "${p.title}"`)
-  for (const t of ['Explanation', 'Commands', 'Practice', 'Common errors']) if (!parts.some((p) => p.title === t)) fail(`section "${t}" is missing`)
+  for (const t of ['Explanation', 'Commands', 'Practice', 'Common errors'])
+    if (!parts.some((p) => SECTIONS[p.title] === SECTIONS[t])) fail(`section "${t}" is missing`)
+  if (new Set(parts.map((p) => SECTIONS[p.title])).size !== parts.length) fail('the same section is there twice')
   if (!meta.goal) fail('goal is missing')
   if (meta.quiz?.length !== 5) fail('the quiz needs 5 questions')
   for (const q of meta.quiz) if (!q.q || !q.why || q.options?.length < 3 || !(q.answer >= 1 && q.answer <= q.options.length)) fail(`check the question "${q.q}"`)
@@ -68,6 +77,7 @@ export function readLesson(file: string) {
 }
 export function readSunday(file: string) {
   const { meta, body } = read(resolve(root, 'weeks', file))
+  if (UNFINISHED.test(body)) throw new Error(`content/weeks/${file}: an output block still has a placeholder in it`)
   const parts = cut(body)
   return {
     week: meta.week as number, intro: meta.intro as string,
@@ -90,7 +100,7 @@ export function readCourse(): { months: R[]; weeks: R[]; days: D[]; sundays: num
     return { day: m.day, week: m.week, month: m.month, full: m.status === 'full', safety: !!m.safety, learn: m.learn, practise: m.practise ?? null, result: m.result }
   })
   if (days.length !== 240) throw new Error(`Expected 240 days, found ${days.length}`)
-  return { ...map, days, sundays: readdirSync(resolve(root, 'weeks')).map((f) => Number(/\d+/.exec(f)![0])) }
+  return { ...map, days, sundays: readdirSync(resolve(root, 'weeks')).filter((f) => /^status: full$/m.test(readFileSync(resolve(root, 'weeks', f), 'utf8'))).map((f) => Number(/\d+/.exec(f)![0])) }
 }
 
 export function coursePlugin(): Plugin {
