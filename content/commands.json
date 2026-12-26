@@ -188,5 +188,1065 @@
   "command": "python3 --version",
   "does": "Show the Python version",
   "day": 6
+ },
+ {
+  "command": "ip addr",
+  "does": "Show your network cards and addresses",
+  "day": 8
+ },
+ {
+  "command": "ss -tlnp",
+  "does": "Show which programs wait for connections",
+  "day": 9
+ },
+ {
+  "command": "python3 -m http.server 8000",
+  "does": "Share this folder as a small website",
+  "day": 9
+ },
+ {
+  "command": "getent services 443",
+  "does": "Show the service name of a port",
+  "day": 9
+ },
+ {
+  "command": "nslookup example.com",
+  "does": "Ask DNS for the address of a name",
+  "day": 10
+ },
+ {
+  "command": "curl -I URL",
+  "does": "Show only the headers of a reply",
+  "day": 10
+ },
+ {
+  "command": "nmap 127.0.0.1",
+  "does": "Check the common ports of your own machine",
+  "day": 11
+ },
+ {
+  "command": "nmap -p 8000 127.0.0.1",
+  "does": "Check one port of your own machine",
+  "day": 11
+ },
+ {
+  "command": "sudo tshark -i lo -a duration:6 -w /tmp/web.pcapng",
+  "does": "Record local network traffic for 6 seconds",
+  "day": 12
+ },
+ {
+  "command": "tshark -r file.pcapng -Y http",
+  "does": "Show only the web traffic in a recording",
+  "day": 12
+ },
+ {
+  "command": "chmod 644 file",
+  "does": "Let only the owner change a file",
+  "day": 15
+ },
+ {
+  "command": "ls -l file",
+  "does": "Show the permissions of a file",
+  "day": 15
+ },
+ {
+  "command": "curl -i -d \"user=asha&password=test\" URL",
+  "does": "Send a form to your own practice page",
+  "day": 16
+ },
+ {
+  "command": "sudo apt update",
+  "does": "Refresh the list of programs you can install",
+  "day": 17
+ },
+ {
+  "command": "burpsuite &",
+  "does": "Start Burp Suite",
+  "day": 17
+ },
+ {
+  "command": "python3 -m venv ~/Cybersecurity/venv",
+  "does": "Make a separate place for Python packages",
+  "day": 22
+ },
+ {
+  "command": "source ~/Cybersecurity/venv/bin/activate",
+  "does": "Turn on your Python packages",
+  "day": 22
+ },
+ {
+  "command": "pip install -q NAME",
+  "does": "Install a Python package without long output",
+  "day": 22
+ },
+ {
+  "command": "streamlit run app.py --server.address 127.0.0.1",
+  "does": "Open a dashboard that only your computer can see",
+  "day": 29
+ },
+ {
+  "command": "git init",
+  "does": "Start Git in this folder",
+  "day": 30
+ },
+ {
+  "command": "git add .",
+  "does": "Choose all changes for the next version",
+  "day": 30
+ },
+ {
+  "command": "git status --short",
+  "does": "Show changed files in short form",
+  "day": 30
+ },
+ {
+  "command": "git commit -m \"message\"",
+  "does": "Save a version with a message",
+  "day": 30
+ },
+ {
+  "command": "git log --oneline",
+  "does": "Show the saved versions",
+  "day": 30
+ },
+ {
+  "command": "git push",
+  "does": "Send your saved versions to GitHub",
+  "day": 30
+ },
+ {
+  "command": "grep \"text\" file",
+  "does": "Show the lines that have the text",
+  "day": 31
+ },
+ {
+  "command": "grep -c \"text\" file",
+  "does": "Count the lines that have the text",
+  "day": 31
+ },
+ {
+  "command": "find folder -name \"*.txt\"",
+  "does": "Find files by name",
+  "day": 31
+ },
+ {
+  "command": "head -n 5 file",
+  "does": "Show the first 5 lines",
+  "day": 31
+ },
+ {
+  "command": "tail -n 5 file",
+  "does": "Show the last 5 lines",
+  "day": 31
+ },
+ {
+  "command": "less file",
+  "does": "Read a long file, one screen at a time",
+  "day": 31
+ },
+ {
+  "command": "command1 | command2",
+  "does": "Send output into the next command",
+  "day": 32
+ },
+ {
+  "command": "sort file | uniq -c",
+  "does": "Count equal lines",
+  "day": 32
+ },
+ {
+  "command": "wc -l file",
+  "does": "Count the lines",
+  "day": 32
+ },
+ {
+  "command": "tar -czf backup.tar.gz folder",
+  "does": "Pack a folder into one small file",
+  "day": 33
+ },
+ {
+  "command": "tar -xzf backup.tar.gz -C folder",
+  "does": "Take files out into a folder",
+  "day": 33
+ },
+ {
+  "command": "ip route",
+  "does": "Show your routes and default gateway",
+  "day": 35
+ },
+ {
+  "command": "traceroute -n host",
+  "does": "Show the routers on the way",
+  "day": 35
+ },
+ {
+  "command": "ssh -p 2220 user@server",
+  "does": "Log in to a server on port 2220",
+  "day": 36
+ },
+ {
+  "command": "ssh-keygen -t ed25519",
+  "does": "Make an SSH key pair",
+  "day": 36
+ },
+ {
+  "command": "file name",
+  "does": "Tell you what type a file is",
+  "day": 36
+ },
+ {
+  "command": "whois example.com",
+  "does": "Show who registered a domain",
+  "day": 39
+ },
+ {
+  "command": "dig +short example.com MX",
+  "does": "Show the mail servers of a domain",
+  "day": 39
+ },
+ {
+  "command": "nmap -sn 192.168.56.0/24",
+  "does": "Find live machines in your lab",
+  "day": 40
+ },
+ {
+  "command": "nmap -sS 192.168.56.101",
+  "does": "Scan ports without finishing the handshake",
+  "day": 41
+ },
+ {
+  "command": "nmap -p- 192.168.56.101",
+  "does": "Scan all 65,535 TCP ports",
+  "day": 41
+ },
+ {
+  "command": "nmap -sV 192.168.56.101",
+  "does": "Find the version of each service",
+  "day": 42
+ },
+ {
+  "command": "nmap -O 192.168.56.101",
+  "does": "Guess the operating system",
+  "day": 42
+ },
+ {
+  "command": "nmap -sC -oN scan.nmap -oX scan.xml 192.168.56.101",
+  "does": "Run default scripts and saves two files",
+  "day": 43
+ },
+ {
+  "command": "sudo apt install -y NAME",
+  "does": "Install a program without a question",
+  "day": 45
+ },
+ {
+  "command": "searchsploit NAME VERSION",
+  "does": "Search the offline list of known exploits",
+  "day": 47
+ },
+ {
+  "command": "searchsploit --nmap scan.xml",
+  "does": "Compare your saved scan with known exploits",
+  "day": 47
+ },
+ {
+  "command": "nmap --script-help NAME",
+  "does": "Read what an Nmap script does before you run it",
+  "day": 49
+ },
+ {
+  "command": "sudo ufw enable",
+  "does": "Turn on the firewall",
+  "day": 50
+ },
+ {
+  "command": "sudo ufw deny 8002/tcp",
+  "does": "Close one port in the firewall",
+  "day": 50
+ },
+ {
+  "command": "sudo ufw status numbered",
+  "does": "Show the firewall rules with numbers",
+  "day": 50
+ },
+ {
+  "command": "python3 log_reader.py FILE",
+  "does": "Count failed logins in a log file",
+  "day": 52
+ },
+ {
+  "command": "python3 port_check2.py 127.0.0.1 --end 9000",
+  "does": "Check many ports of your own machine",
+  "day": 56
+ },
+ {
+  "command": "python3 nmap_table.py scan.xml",
+  "does": "Turn a saved scan into a table",
+  "day": 57
+ },
+ {
+  "command": "python app.py",
+  "does": "Start the tiny Flask practice shop",
+  "day": 59
+ },
+ {
+  "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" URL",
+  "does": "Show only a reply's status code",
+  "day": 59
+ },
+ {
+  "command": "curl -s -o /dev/null -w \"%{size_download}\\n\" URL",
+  "does": "Show only a reply's length",
+  "day": 61
+ },
+ {
+  "command": "echo B64 | base64 -d",
+  "does": "Decode Base64 back to text",
+  "day": 62
+ },
+ {
+  "command": "python3 -c \"from urllib.parse import quote; print(quote(S))\"",
+  "does": "URL-encode a string",
+  "day": 62
+ },
+ {
+  "command": "python3 -c \"from urllib.parse import unquote; print(unquote(S))\"",
+  "does": "Decode URL-encoded text",
+  "day": 62
+ },
+ {
+  "command": "zaproxy -cmd -quickurl URL -quickout FILE",
+  "does": "Scan a site and save a report",
+  "day": 63
+ },
+ {
+  "command": "sqlite3 shop.db \".tables\"",
+  "does": "List the tables in a database",
+  "day": 66
+ },
+ {
+  "command": "sqlite3 shop.db \".schema products\"",
+  "does": "Show how a table was made",
+  "day": 66
+ },
+ {
+  "command": "sqlite3 -box shop.db \"SQL\"",
+  "does": "Run SQL and draw the result",
+  "day": 66
+ },
+ {
+  "command": "sqlite3 shop.db < queries.sql",
+  "does": "Run SQL queries from a file",
+  "day": 66
+ },
+ {
+  "command": "sqlite3 shop.db \"... ORDER BY N\"",
+  "does": "Probe how many columns a query has",
+  "day": 69
+ },
+ {
+  "command": "sqlite3 shop.db \"... UNION SELECT NULL,NULL\"",
+  "does": "Join a second result for a UNION test",
+  "day": 69
+ },
+ {
+  "command": "sqlite3 shop.db \"SELECT substr(c,1,1)='a' ...\"",
+  "does": "Ask one yes/no question of the data",
+  "day": 70
+ },
+ {
+  "command": "python unsafe_app.py",
+  "does": "Run the deliberately unsafe shop copy",
+  "day": 71
+ },
+ {
+  "command": "curl -s -G --data-urlencode \"q=<b>pen</b>\" URL",
+  "does": "Send text safely inside an address",
+  "day": 74
+ },
+ {
+  "command": "sqlite3 -list file.db \"SELECT ...\"",
+  "does": "Show query results as plain lines",
+  "day": 75
+ },
+ {
+  "command": "diff old.html new.html",
+  "does": "Show the lines that differ",
+  "day": 78
+ },
+ {
+  "command": "grep -rnE 'word1|word2' folder",
+  "does": "Search a folder for several words",
+  "day": 79
+ },
+ {
+  "command": "python3 -c \"import secrets; print(secrets.token_urlsafe(32))\"",
+  "does": "Make a random value for a token",
+  "day": 80
+ },
+ {
+  "command": "curl -c cookies.txt URL",
+  "does": "Save the cookies from a reply",
+  "day": 81
+ },
+ {
+  "command": "curl -b cookies.txt URL",
+  "does": "Send saved cookies with a request",
+  "day": 81
+ },
+ {
+  "command": "curl -s -o /dev/null -D - URL",
+  "does": "Show only the reply headers",
+  "day": 81
+ },
+ {
+  "command": "curl --json '{\"name\": \"Ruler\"}' URL",
+  "does": "Send JSON data with POST",
+  "day": 84
+ },
+ {
+  "command": "curl -s URL | jq",
+  "does": "Show a JSON reply clearly",
+  "day": 84
+ },
+ {
+  "command": "curl -H \"Authorization: Bearer TOKEN\" URL",
+  "does": "Send an access token with a request",
+  "day": 85
+ },
+ {
+  "command": "sudo docker run --rm -p 127.0.0.1:3000:3000 image",
+  "does": "Run a container for your computer only",
+  "day": 87
+ },
+ {
+  "command": "sudo docker ps",
+  "does": "List running containers",
+  "day": 87
+ },
+ {
+  "command": "sudo docker stop name",
+  "does": "Stop a container",
+  "day": 87
+ },
+ {
+  "command": "curl -s URL | jq -r '.data[].name'",
+  "does": "Print one field of each JSON item",
+  "day": 88
+ },
+ {
+  "command": "curl -s URL | jq -c '.data[0] | keys'",
+  "does": "List the field names of the first item",
+  "day": 88
+ },
+ {
+  "command": "curl --get --data-urlencode \"q=O'Brien\" URL",
+  "does": "Send text with special signs in an address",
+  "day": 89
+ },
+ {
+  "command": "TOKEN=$(command)",
+  "does": "Keep the output of a command",
+  "day": 90
+ },
+ {
+  "command": "curl -H \"Authorization: Bearer $TOKEN\" URL",
+  "does": "Send a request with your token",
+  "day": 90
+ },
+ {
+  "command": "cut -d \"|\" -f 2-5 table.md",
+  "does": "Show only some columns",
+  "day": 91
+ },
+ {
+  "command": "grep -l \"text\" *.md",
+  "does": "List the files that hold a text",
+  "day": 93
+ },
+ {
+  "command": "git remote -v",
+  "does": "Show the online address of a project",
+  "day": 93
+ },
+ {
+  "command": "git remote set-url origin URL",
+  "does": "Change the online address of a project",
+  "day": 93
+ },
+ {
+  "command": "jupyter notebook",
+  "does": "Open notebooks in the browser",
+  "day": 94
+ },
+ {
+  "command": "sizes[sizes > 1000]",
+  "does": "Keep only array items above a limit",
+  "day": 94
+ },
+ {
+  "command": "table.sum(axis=0)",
+  "does": "Add up each column of an array",
+  "day": 94
+ },
+ {
+  "command": "data[data[\"flag\"] == \"S0\"]",
+  "does": "Keep only the rows that match",
+  "day": 95
+ },
+ {
+  "command": "data[\"label\"].value_counts()",
+  "does": "Count each different value in a column",
+  "day": 95
+ },
+ {
+  "command": "data.groupby(\"label\")[\"count\"].mean()",
+  "does": "Work out one average for each group",
+  "day": 95
+ },
+ {
+  "command": "data.isna().sum()",
+  "does": "Count empty cells in each column",
+  "day": 96
+ },
+ {
+  "command": "data.duplicated().sum()",
+  "does": "Count repeated rows",
+  "day": 96
+ },
+ {
+  "command": "data.drop_duplicates()",
+  "does": "Keep the first copy of each row",
+  "day": 96
+ },
+ {
+  "command": "fig.savefig(\"chart.png\")",
+  "does": "Save a chart as a picture",
+  "day": 97
+ },
+ {
+  "command": "xdg-open chart.png",
+  "does": "Open a file with its normal program",
+  "day": 97
+ },
+ {
+  "command": "ax.set_xscale(\"log\")",
+  "does": "Show small and huge values together",
+  "day": 97
+ },
+ {
+  "command": "pd.get_dummies(data, columns=[\"flag\"], dtype=int)",
+  "does": "Turn words into 0 and 1 columns",
+  "day": 98
+ },
+ {
+  "command": "StandardScaler()",
+  "does": "Give number columns a similar size",
+  "day": 98
+ },
+ {
+  "command": "train_test_split(X, y, stratify=y)",
+  "does": "Split data into training and test parts",
+  "day": 101
+ },
+ {
+  "command": "make_pipeline(StandardScaler(), LogisticRegression())",
+  "does": "Join scaling and training safely",
+  "day": 102
+ },
+ {
+  "command": "confusion_matrix(y_test, answers)",
+  "does": "Show missed attacks and false alarms",
+  "day": 102
+ },
+ {
+  "command": "DecisionTreeClassifier(max_depth=3)",
+  "does": "Make a small tree you can read",
+  "day": 103
+ },
+ {
+  "command": "RandomForestClassifier(n_estimators=100)",
+  "does": "Join the answers of 100 trees",
+  "day": 104
+ },
+ {
+  "command": "model.predict_proba(X_test)",
+  "does": "Get the chance for each answer",
+  "day": 105
+ },
+ {
+  "command": "cross_validate(model, X, y, cv=folds)",
+  "does": "Test a model on several folds",
+  "day": 106
+ },
+ {
+  "command": "joblib.dump(model, \"model.joblib\")",
+  "does": "Save a trained model to a file",
+  "day": 107
+ },
+ {
+  "command": "joblib.load(\"model.joblib\")",
+  "does": "Load your own saved model",
+  "day": 107
+ },
+ {
+  "command": "sudo tshark -q -i lo -f \"tcp\" -s 100 -a duration:60 -w file",
+  "does": "Record 60 seconds, first 100 bytes per packet",
+  "day": 112
+ },
+ {
+  "command": "tshark -r file.pcapng -T fields -E separator=, -e ip.src",
+  "does": "Print chosen packet fields as text",
+  "day": 112
+ },
+ {
+  "command": "head -c 5000000 /dev/zero > big.bin",
+  "does": "Make a 5 MB test file",
+  "day": 112
+ },
+ {
+  "command": "python3 -m http.server 8000 -d folder",
+  "does": "Share one folder as a website",
+  "day": 112
+ },
+ {
+  "command": "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+  "does": "Install the smaller PyTorch for normal processors",
+  "day": 117
+ },
+ {
+  "command": "HF_HUB_OFFLINE=1 python3 script.py",
+  "does": "Run a downloaded model without internet",
+  "day": 117
+ },
+ {
+  "command": "git --no-pager log --oneline",
+  "does": "Show commits without a reading screen",
+  "day": 118
+ },
+ {
+  "command": "sed -i 's/old/new/' file",
+  "does": "Replace text inside a file",
+  "day": 119
+ },
+ {
+  "command": "python3 script.py 2>&1 | tail -1",
+  "does": "Show only the last output line",
+  "day": 119
+ },
+ {
+  "command": "streamlit run app.py --server.port 8502",
+  "does": "Start Streamlit on another port",
+  "day": 120
+ },
+ {
+  "command": "curl -s http://localhost:8501/_stcore/health",
+  "does": "Check that a Streamlit page is running",
+  "day": 120
+ },
+ {
+  "command": "pip freeze | grep -iE \"name\" > requirements.txt",
+  "does": "Save package versions for a project",
+  "day": 121
+ },
+ {
+  "command": "ollama pull qwen2.5:1.5b",
+  "does": "Download a small language model",
+  "day": 122
+ },
+ {
+  "command": "ollama run qwen2.5:1.5b",
+  "does": "Chat with the model in the terminal",
+  "day": 122
+ },
+ {
+  "command": "ollama list",
+  "does": "Show the models on your computer",
+  "day": 122
+ },
+ {
+  "command": "ollama ps",
+  "does": "Show loaded models and their memory",
+  "day": 122
+ },
+ {
+  "command": "ollama stop qwen2.5:1.5b",
+  "does": "Remove the model from memory",
+  "day": 122
+ },
+ {
+  "command": "sudo systemctl start ollama",
+  "does": "Start the Ollama service",
+  "day": 122
+ },
+ {
+  "command": "curl -s http://localhost:11434/api/tags",
+  "does": "Ask the Ollama server for its models",
+  "day": 122
+ },
+ {
+  "command": "jq -r .response",
+  "does": "Take one text value out of JSON",
+  "day": 122
+ },
+ {
+  "command": "source ~/Cybersecurity/AI/talk.sh",
+  "does": "Load your own function into the terminal",
+  "day": 123
+ },
+ {
+  "command": "python3 bot.py",
+  "does": "Start the Libby chatbot",
+  "day": 124
+ },
+ {
+  "command": "dot -Tpng map.dot -o map.png",
+  "does": "Turn a text drawing into a picture",
+  "day": 127
+ },
+ {
+  "command": "python3 levels.py new",
+  "does": "Start a new password game",
+  "day": 129
+ },
+ {
+  "command": "python3 levels.py 1 ask \"text\"",
+  "does": "Send one prompt to a game level",
+  "day": 129
+ },
+ {
+  "command": "python3 attack_table.py bot",
+  "does": "Test the bot with eight prompts",
+  "day": 131
+ },
+ {
+  "command": "python3 read_notice.py check file",
+  "does": "Look for hidden instructions in a file",
+  "day": 132
+ },
+ {
+  "command": "python3 safe_bot.py",
+  "does": "Start the chatbot with three defences",
+  "day": 134
+ },
+ {
+  "command": "python3 compare.py",
+  "does": "Show results before and after defences",
+  "day": 134
+ },
+ {
+  "command": "jq length tests/prompts.json",
+  "does": "Count the tests in a JSON file",
+  "day": 135
+ },
+ {
+  "command": "python3 run_tests.py safe_bot",
+  "does": "Run all 20 tests and save results",
+  "day": 135
+ },
+ {
+  "command": "python3 -c \"from search import load_chunks; print(len(load_chunks()))\"",
+  "does": "Count the chunks in your documents",
+  "day": 137
+ },
+ {
+  "command": "python3 -c \"from rag_bot import answer; print(answer('Q'))\"",
+  "does": "Ask your document bot one question",
+  "day": 138
+ },
+ {
+  "command": "sha256sum documents/*.txt > approved.sha256",
+  "does": "Save a hash list of approved files",
+  "day": 140
+ },
+ {
+  "command": "sha256sum -c approved.sha256",
+  "does": "Check files against a saved hash list",
+  "day": 140
+ },
+ {
+  "command": "sha256sum -c --quiet approved.sha256",
+  "does": "Show only the files that changed",
+  "day": 140
+ },
+ {
+  "command": "ls documents/*.txt > now.txt",
+  "does": "Save the file names in a list",
+  "day": 140
+ },
+ {
+  "command": "awk '{print $2}' approved.sha256",
+  "does": "Print only the second column",
+  "day": 140
+ },
+ {
+  "command": "diff approved-names.txt now.txt",
+  "does": "Show new or missing names between two lists",
+  "day": 140
+ },
+ {
+  "command": "git clone -q FOLDER /tmp/check",
+  "does": "Make a fresh copy to test a project",
+  "day": 142
+ },
+ {
+  "command": "echo rm old-*.txt",
+  "does": "Dry run: show the command, delete nothing",
+  "day": 145
+ },
+ {
+  "command": "grep -E \"^(ALLOWED|ASK_FIRST)\" safe_agent.py",
+  "does": "Show the safety lists of your agent",
+  "day": 148
+ },
+ {
+  "command": "python3 check_agent.py",
+  "does": "Run the safety checks of your agent",
+  "day": 149
+ },
+ {
+  "command": "sha256sum FILE",
+  "does": "Make a fingerprint of a file",
+  "day": 150
+ },
+ {
+  "command": "ss -tln | grep 11434",
+  "does": "Check where Ollama listens",
+  "day": 150
+ },
+ {
+  "command": "curl -s -o FILE URL",
+  "does": "Save a web file without progress lines",
+  "day": 151
+ },
+ {
+  "command": "jq -r '.[] | select(.type != \"normal\")' FILE",
+  "does": "Show only the matching JSON items",
+  "day": 153
+ },
+ {
+  "command": "jq . FILE",
+  "does": "Check that a JSON file is correct",
+  "day": 153
+ },
+ {
+  "command": "time COMMAND",
+  "does": "Measure how long a command takes",
+  "day": 154
+ },
+ {
+  "command": "du -shL FOLDER",
+  "does": "Show the disk space of a folder",
+  "day": 157
+ },
+ {
+  "command": "echo $VIRTUAL_ENV",
+  "does": "Show which Python environment is active",
+  "day": 157
+ },
+ {
+  "command": "garak --version",
+  "does": "Show the garak version",
+  "day": 157
+ },
+ {
+  "command": "garak --list_probes",
+  "does": "List all garak attacks",
+  "day": 157
+ },
+ {
+  "command": "garak --plugin_info probes.NAME",
+  "does": "Read about one garak attack",
+  "day": 157
+ },
+ {
+  "command": "garak --config FILE --spec probes.NAME",
+  "does": "Run one garak attack with your settings",
+  "day": 158
+ },
+ {
+  "command": "sudo npm install -g promptfoo@0.128.0",
+  "does": "Install Promptfoo for the whole system",
+  "day": 160
+ },
+ {
+  "command": "export PROMPTFOO_DISABLE_TELEMETRY=1",
+  "does": "Turn off Promptfoo usage data",
+  "day": 160
+ },
+ {
+  "command": "promptfoo validate -c FILE",
+  "does": "Check a Promptfoo setup file",
+  "day": 160
+ },
+ {
+  "command": "promptfoo eval -c FILE -j 1",
+  "does": "Run Promptfoo tests one by one",
+  "day": 160
+ },
+ {
+  "command": "promptfoo eval --no-cache",
+  "does": "Ask the model again for every test",
+  "day": 160
+ },
+ {
+  "command": "promptfoo view",
+  "does": "See the Promptfoo results in the browser",
+  "day": 160
+ },
+ {
+  "command": "python3 -m garak --config FILE",
+  "does": "Run garak and find files here",
+  "day": 162
+ },
+ {
+  "command": "pip install pyrit==1.2.1",
+  "does": "Install the tested version of PyRIT",
+  "day": 164
+ },
+ {
+  "command": "pip freeze > requirements.txt",
+  "does": "Save all package versions in a file",
+  "day": 164
+ },
+ {
+  "command": "curl -s http://localhost:11434/v1/models",
+  "does": "List the models in OpenAI format",
+  "day": 165
+ },
+ {
+  "command": "python -m json.tool",
+  "does": "Show JSON in a readable form",
+  "day": 165
+ },
+ {
+  "command": "sha256sum pyrit-*.json > SHA256SUMS",
+  "does": "Save fingerprints of result files",
+  "day": 169
+ },
+ {
+  "command": "sha256sum -c SHA256SUMS",
+  "does": "Check if saved files were changed",
+  "day": 169
+ },
+ {
+  "command": "ls -t results/*.json | head -1",
+  "does": "Find the newest result file",
+  "day": 169
+ },
+ {
+  "command": "python auto_test.py --limit 2",
+  "does": "Run only the first two tests",
+  "day": 170
+ },
+ {
+  "command": "python3 runner.py bot --only T01,T05",
+  "does": "Run chosen tests on your own bot",
+  "day": 179
+ },
+ {
+  "command": "python3 scorer.py FILE",
+  "does": "Mark each saved reply",
+  "day": 180
+ },
+ {
+  "command": "python3 runner.py agent",
+  "does": "Run the agent tests",
+  "day": 181
+ },
+ {
+  "command": "echo -n \"TEXT\" | base64",
+  "does": "Write text in Base64",
+  "day": 181
+ },
+ {
+  "command": "python3 report.py FILE",
+  "does": "Make an HTML report from marked replies",
+  "day": 182
+ },
+ {
+  "command": "grep -c \"<script>\" FILE",
+  "does": "Count lines with a script tag",
+  "day": 182
+ },
+ {
+  "command": "python3 -m py_compile FILE.py",
+  "does": "Check Python grammar without running",
+  "day": 184
+ },
+ {
+  "command": "python3 test_project.py",
+  "does": "Run the small project tests",
+  "day": 184
+ },
+ {
+  "command": "git rm -r --cached results",
+  "does": "Take a folder out of Git only",
+  "day": 184
+ },
+ {
+  "command": "chmod 700 folder",
+  "does": "Let only yourself open a folder",
+  "day": 213
+ },
+ {
+  "command": "stat -c \"%a %A\" file",
+  "does": "Show permissions as numbers and letters",
+  "day": 221
+ },
+ {
+  "command": "sudo usermod -aG group user",
+  "does": "Add a user to a group",
+  "day": 221
+ },
+ {
+  "command": "du -sh folder",
+  "does": "Show the size of a folder",
+  "day": 221
+ },
+ {
+  "command": "systemctl status ssh",
+  "does": "Check if a service is running",
+  "day": 221
+ },
+ {
+  "command": "crontab -e",
+  "does": "Edit commands that run at set times",
+  "day": 221
+ },
+ {
+  "command": "find / -perm -4000 -type f 2>/dev/null",
+  "does": "List files that have the SUID bit",
+  "day": 221
+ },
+ {
+  "command": "command | tee file.txt",
+  "does": "Show text and save it too",
+  "day": 226
+ },
+ {
+  "command": "ip route get 192.168.56.101",
+  "does": "Show which way traffic to a machine goes",
+  "day": 231
+ },
+ {
+  "command": "paste -sd,",
+  "does": "Join lines with commas",
+  "day": 231
+ },
+ {
+  "command": "nmap -p 21 --script ftp-anon 192.168.56.101",
+  "does": "Check your lab for FTP without login",
+  "day": 231
+ },
+ {
+  "command": "timeout 3 nc 192.168.56.101 1524",
+  "does": "Connect to a lab port for three seconds",
+  "day": 231
+ },
+ {
+  "command": "tar --exclude=venv -czf backup.tar.gz folder",
+  "does": "Pack a folder into one backup file",
+  "day": 240
  }
 ]

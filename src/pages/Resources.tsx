@@ -19,7 +19,7 @@ export function Resources() {
       <section className="part">
         <h2>Commands</h2>
         <label className="field search"><span>Search commands</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: delete" /></label>
-        <p className="muted" role="status">{shown.length} of {commands.length} commands. New ones are added with each lesson.</p>
+        <p className="muted" role="status">{shown.length} of {commands.length} commands</p>
         <ul className="commands panel">
           {shown.map((c) => <li key={c.command}><div className="grow"><code>{c.command}</code><p>{c.does}. <Link to={`/day/${c.day}`}>Day {c.day}</Link></p></div><button type="button" className="button small" aria-label={`Copy ${c.command}`} onClick={() => copy(c.command)}>{copied === c.command ? 'Copied' : 'Copy'}</button></li>)}
           {!shown.length && <li>No command matches “{q}”.</li>}

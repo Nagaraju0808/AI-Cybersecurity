@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-26",
  "items": [
   {
    "topic": "Linux",
@@ -18,6 +18,14 @@
    "note": "The page opened and shows no price, but it does not say “free”."
   },
   {
+   "topic": "Python, Pandas, machine learning",
+   "site": "Kaggle Learn",
+   "url": "https://www.kaggle.com/learn",
+   "weeks": "1, 4, 14–16",
+   "cost": "unknown",
+   "note": "Not checked fully. The site showed a robot check when we opened it."
+  },
+  {
    "topic": "Networking",
    "site": "Cisco Networking Basics",
    "url": "https://www.netacad.com/courses/networking-basics?courseLang=en-US",
@@ -34,28 +42,12 @@
    "note": "The page says about half of the book is free online."
   },
   {
-   "topic": "Python, Pandas, machine learning",
-   "site": "Kaggle Learn",
-   "url": "https://www.kaggle.com/learn",
-   "weeks": "1, 4, 14–16",
-   "cost": "unknown",
-   "note": "Not checked fully. The site showed a robot check when we opened it."
-  },
-  {
    "topic": "Web security",
    "site": "PortSwigger Academy",
    "url": "https://portswigger.net/web-security",
    "weeks": "3, 9–12",
    "cost": "free",
    "note": "The page says “Free, online web security training”."
-  },
-  {
-   "topic": "Practice website",
-   "site": "OWASP Juice Shop",
-   "url": "https://owasp.org/projects/juice-shop",
-   "weeks": "13",
-   "cost": "free",
-   "note": "OWASP says all its resources are free."
   },
   {
    "topic": "Machine learning",
@@ -66,12 +58,76 @@
    "note": "The guide opens without an account. It does not mention a price."
   },
   {
+   "topic": "Weaknesses (CVE)",
+   "site": "National Vulnerability Database",
+   "url": "https://nvd.nist.gov/",
+   "weeks": "7",
+   "cost": "unknown",
+   "note": "The US government list of known weaknesses. It opens without an account."
+  },
+  {
+   "topic": "Severity scores",
+   "site": "CVSS 4.0 calculator",
+   "url": "https://www.first.org/cvss/calculator/4.0",
+   "weeks": "7",
+   "cost": "unknown",
+   "note": "The official calculator. It opens without an account."
+  },
+  {
+   "topic": "Burp Community Edition",
+   "site": "Burp Suite Community Edition",
+   "url": "https://portswigger.net/burp/communitydownload",
+   "weeks": "9",
+   "cost": "free",
+   "note": "The free edition. The page offers it as a free download."
+  },
+  {
+   "topic": "Burp Proxy and HTTP history",
+   "site": "Burp: first steps",
+   "url": "https://portswigger.net/burp/documentation/desktop/getting-started/intercepting-http-traffic",
+   "weeks": "9",
+   "cost": "free",
+   "note": "Part of the free Burp getting-started docs. Steps match Burp Community Edition."
+  },
+  {
+   "topic": "SQL injection theory",
+   "site": "PortSwigger: SQL injection",
+   "url": "https://portswigger.net/web-security/sql-injection",
+   "weeks": "10",
+   "cost": "free",
+   "note": "Free theory pages. The labs need a free account."
+  },
+  {
+   "topic": "API security",
+   "site": "OWASP API Security",
+   "url": "https://owasp.org/projects/api-security-project",
+   "weeks": "12",
+   "cost": "unknown",
+   "note": "The page opened and lists the 2023 risks. It is the official project page."
+  },
+  {
+   "topic": "Practice website",
+   "site": "OWASP Juice Shop",
+   "url": "https://owasp.org/projects/juice-shop",
+   "weeks": "13",
+   "cost": "free",
+   "note": "OWASP says all its resources are free."
+  },
+  {
    "topic": "Language AI",
    "site": "Hugging Face course",
    "url": "https://huggingface.co/learn/llm-course/chapter1/1",
    "weeks": "17–18",
    "cost": "free",
    "note": "The page says it is completely free and has no ads."
+  },
+  {
+   "topic": "Small text model",
+   "site": "DistilBERT SST-2 model page",
+   "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+   "weeks": "17",
+   "cost": "unknown",
+   "note": "The model page shows the Apache 2.0 licence. The download is about 268 MB."
   },
   {
    "topic": "AI risks",
@@ -82,12 +138,36 @@
    "note": "The page opened. It does not mention a price."
   },
   {
+   "topic": "Local AI models",
+   "site": "Ollama for Linux",
+   "url": "https://ollama.com/download/linux",
+   "weeks": "18",
+   "cost": "unknown",
+   "note": "The page opened and gives the install command. The site also sells cloud plans."
+  },
+  {
+   "topic": "AI risks",
+   "site": "OWASP Top 10 for LLM applications 2026",
+   "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+   "weeks": "18–19, 24, 26, 32",
+   "cost": "unknown",
+   "note": "The newest list when we checked. The page does not mention a price."
+  },
+  {
    "topic": "Prompt injection",
    "site": "PortSwigger LLM attacks",
    "url": "https://portswigger.net/web-security/llm-attacks",
    "weeks": "19",
    "cost": "free",
    "note": "Part of the free PortSwigger Academy."
+  },
+  {
+   "topic": "AI agents",
+   "site": "OWASP Top 10 for Agentic Applications 2026",
+   "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+   "weeks": "21",
+   "cost": "unknown",
+   "note": "The page lists all ten entries and links the full guide as a PDF. It does not mention a price."
   },
   {
    "topic": "Attacks on AI",
@@ -120,6 +200,38 @@
    "weeks": "24",
    "cost": "unknown",
    "note": "The guide opened. It does not mention a price."
+  },
+  {
+   "topic": "Attacks on AI",
+   "site": "Hugging Face pickle security page",
+   "url": "https://huggingface.co/docs/hub/security-pickle",
+   "weeks": "25",
+   "cost": "unknown",
+   "note": "Explains why pickle files can run code."
+  },
+  {
+   "topic": "Attacks on AI",
+   "site": "Safetensors documentation",
+   "url": "https://huggingface.co/docs/safetensors/index",
+   "weeks": "25",
+   "cost": "unknown",
+   "note": "Shows the file format and how to load and save it."
+  },
+  {
+   "topic": "Certificates",
+   "site": "PortSwigger BSCP",
+   "url": "https://portswigger.net/web-security/certification",
+   "weeks": "34",
+   "cost": "part",
+   "note": "The training is free. The exam is bought, and it needs a Burp Suite Professional subscription."
+  },
+  {
+   "topic": "Certificates",
+   "site": "TryHackMe SAL1",
+   "url": "https://tryhackme.com/certification/security-analyst-level-1",
+   "weeks": "34",
+   "cost": "part",
+   "note": "The exam must be bought. Read the price in the checkout, because the page showed two prices."
   }
  ]
 }

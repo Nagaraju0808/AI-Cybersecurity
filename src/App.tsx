@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes, useLocation, Link } from 'react-router-dom'
 import { doneDays, nextDay } from './lib/plan.ts'
 import { settings, useSession, useStore } from './lib/session.tsx'
+import { Help } from './pages/Help.tsx'
 import { Home } from './pages/Home.tsx'
 import { Jobs } from './pages/Jobs.tsx'
 import { LessonPage } from './pages/Lesson.tsx'
@@ -38,7 +39,7 @@ function Shell() {
     return () => media.removeEventListener('change', apply)
   }, [theme])
 
-  const nav = [['/', 'Home'], ['/roadmap', 'Roadmap'], [`/day/${next ?? 240}`, 'Lesson'], ['/projects', 'Projects'], ['/notes', 'Notes'], ['/resources', 'Resources'], ['/jobs', 'Jobs'], ['/settings', 'Settings']]
+  const nav = [['/', 'Home'], ['/roadmap', 'Roadmap'], [`/day/${next ?? 240}`, 'Lesson'], ['/projects', 'Projects'], ['/notes', 'Notes'], ['/resources', 'Resources'], ['/jobs', 'Jobs'], ['/settings', 'Settings'], ['/help', 'Help']]
   return (
     <div className="app">
       <a className="skip" href="#main">Skip to the page</a>
@@ -69,6 +70,7 @@ function Shell() {
           <Route path="/resources" element={<Resources />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/help" element={<Help />} />
           <Route path="*" element={<div className="page"><h1>Page not found</h1><p><Link to="/">Go to Home</Link></p></div>} />
         </Routes>
       </main>

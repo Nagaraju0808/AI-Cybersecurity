@@ -242,6 +242,14 @@ summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .cost { flex: none; font-size: 15px; color: var(--muted); }
 .part > .week.panel { padding: 14px 24px; } .part > .week.panel .ticks { margin: 8px 0; }
 
+/* help */
+.help .part { scroll-margin-top: 24px; }
+.help nav { margin-top: 28px; }
+.help nav ul { list-style: none; columns: 2; column-gap: 32px; }
+.help nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.help dt { font-weight: 600; margin-top: 20px; }
+.help dd { margin-top: 4px; }
+
 /* settings */
 .setting { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px; padding: 28px 0; border-top: 1px solid var(--border); }
 .settings h1 { margin-bottom: 28px; }
@@ -285,6 +293,7 @@ dialog::backdrop { background: #000000a6; }
   main { padding-inline: 16px; }
   h1 { font-size: 26px; } .greeting h1 { font-size: 36px; } .greeting { margin-bottom: 24px; }
   .panel { padding: 18px; border-radius: 18px; }
+  .help nav ul { columns: 1; }
   .lead { font-size: 20px; }
   .map { gap: 8px 6px; } .map-weeks, .map-weeks > div { gap: 2px; } .map-weeks i { height: 9px; border-radius: 2px; } .month-word { display: none; } .map-month { text-align: center; }
   .month { padding: 16px 12px; } .month .week { padding: 12px; }
