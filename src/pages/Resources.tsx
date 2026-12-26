@@ -15,7 +15,7 @@ export function Resources() {
   return (
     <div className="page narrow">
       <h1>Resources</h1>
-      <p className="intro">This website is your main teacher. Use these to find a command again, or for extra practice.</p>
+      <p className="intro">This website is your main teacher. Use these to find a command again, or for <a href="#sites">extra practice</a>.</p>
       <section className="part">
         <h2>Commands</h2>
         <label className="field search"><span>Search commands</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: delete" /></label>
@@ -25,7 +25,7 @@ export function Resources() {
           {!shown.length && <li>No command matches “{q}”.</li>}
         </ul>
       </section>
-      <section className="part">
+      <section className="part" id="sites">
         <h2>Practice sites</h2>
         <p className="muted">Each link was opened on {nice(resources.checked)}. “Free” appears only where the site itself says so.</p>
         <ul className="sites panel">
