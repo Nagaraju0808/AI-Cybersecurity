@@ -27,7 +27,7 @@ a.add_argument("--fresh", action="store_true")
 a.add_argument("--quiet", action="store_true", help="hide the ok lines and the varying output")
 a.add_argument("--timeout", type=int, default=600, help="seconds for one lesson")
 a = a.parse_args()
-FENCE = re.compile(r"^```(\S+)?([^\n]*)\n(.*?)^```$", re.M | re.S)
+FENCE = re.compile(r"^(`{3,})([^\s`]+)?([^\n]*)\n(.*?)^\1$", re.M | re.S)  # a block with ```` can hold ``` inside
 START = "umask 022; stty cols 80 rows 40 2>/dev/null; cd ~; unsetopt bg_nice monitor 2>/dev/null\n"
 
 
@@ -71,7 +71,7 @@ bad = 0
 for _, _, path in sorted(order):
     if not os.path.exists(path) or "status: full" not in open(path).read():
         continue
-    blocks = [(m[1] or "", m[2].strip(), m[3]) for m in FENCE.finditer(open(path).read())]
+    blocks = [(m[2] or "", m[3].strip(), m[4]) for m in FENCE.finditer(open(path).read())]
     steps, script = [], START
     quiet = {i for i, b in enumerate(blocks) if "quiet" in b[1].split()}
     for i, (lang, info, body) in enumerate(blocks):
