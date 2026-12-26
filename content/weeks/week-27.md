@@ -1,6 +1,6 @@
 ---
 week: 27
-status: outline
+status: full
 intro: "This week Project 1 became a tool that you can defend with numbers. After the normal 2-hour lesson, use these 3 extra hours to turn hundreds of alerts into a short list."
 parts:
   - id: catch-up
