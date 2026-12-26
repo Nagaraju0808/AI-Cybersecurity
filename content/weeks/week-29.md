@@ -1,6 +1,6 @@
 ---
 week: 29
-status: outline
+status: full
 intro: "This week you built a tool that uses AI and does not trust it. After the normal 2-hour lesson, use these 3 extra hours to compare two scans with the reader that you wrote."
 parts:
   - id: catch-up
@@ -108,6 +108,14 @@ Same: 25
 ```
 
 **5. Use it on real scans.** If you still have the scans from before and after Day 50 as XML, compare them. “GONE” does not prove that a service was removed. A firewall can hide it, or the machine was off. Write how you would check this.
+
+**6. Save the tool in Git.** Without this step, your project has unsaved changes, and the check on Day 212 will tell you so.
+
+```bash quiet
+cd ~/Cybersecurity/Projects/project3-scan-helper
+git add compare.py tests/before.xml tests/after.xml
+git commit -m "Add a tool that compares two scans"
+```
 
 ## Recall test
 

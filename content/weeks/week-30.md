@@ -1,6 +1,6 @@
 ---
 week: 30
-status: outline
+status: full
 intro: "This week you made your work visible: a profile page, clean projects, three videos and a blog post. After the normal 2-hour lesson, use these 3 extra hours to build one start page for everything."
 parts:
   - id: catch-up

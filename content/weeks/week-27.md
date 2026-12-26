@@ -115,6 +115,14 @@ Now look at what was lost. The first group has 196 scan records **and** the five
 
 **6. Write three lines** in your notes: what the tool does, what it can hide, and how a person can still find the hidden part.
 
+**7. Save the tool in Git.** Without this step, your project has unsaved changes, and the check on Day 212 will tell you so.
+
+```bash quiet
+cd ~/Cybersecurity/Projects/project1-ids
+git add daily_list.py
+git commit -m "Add a daily list that groups similar alerts"
+```
+
 ## Recall test
 
 Close all lessons. Answer aloud, or write in a new file with `nano`. Then check.
