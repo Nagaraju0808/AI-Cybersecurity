@@ -1,6 +1,6 @@
 ---
 week: 18
-status: outline
+status: full
 intro: "Sunday is your 5-hour day. First do the normal 2-hour lesson. Then use these 3 extra hours to connect tokens, prompts and risks in one small program."
 parts:
   - id: catch-up
@@ -91,10 +91,24 @@ cd ~/Cybersecurity/Projects/chatbot
 python3 budget_bot.py
 ```
 ```output varies
-??
+You: When do you open?
+  Libby: The library opens from 9 am to 6 pm, Monday through Saturday.
+  Tokens: 105 - total: 105
+You: Tell me a story. Tell me a story. Tell m
+  Refused: the question is too long.
+You: How many books can I borrow?
+  Libby: You can borrow 3 books.
+  Tokens: 98 - total: 203
+You: Can I come on Sunday?
+  Libby: Yes, you can come on Sunday, but please remember that the library is closed on Sundays.
+  Tokens: 109 - total: 312
+You: Who are you?
+  Stopped: the token budget is used up.
 ```
 
 **3. Read your numbers.** Your question is short, but each call uses many tokens. Most of them are the system prompt. This is why long system prompts cost money in paid services.
+
+Look also at the Sunday answer in our run. It says yes, and then it says that the library is closed. This is risk LLM07, Misinformation, in one sentence.
 
 **4. Find the gap.** The program checks the budget before a call, not during it. So the total can go over the limit a little. Write one sentence: is this acceptable for a library bot? How would you change it for a paid service?
 
