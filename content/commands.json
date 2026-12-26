@@ -1185,6 +1185,91 @@
   "day": 184
  },
  {
+  "command": "git tag v1",
+  "does": "Give the current version a name",
+  "day": 185
+ },
+ {
+  "command": "git log --oneline v1..v2",
+  "does": "List the commits between two versions",
+  "day": 191
+ },
+ {
+  "command": "git push --tags",
+  "does": "Send the version names to GitHub",
+  "day": 191
+ },
+ {
+  "command": "jq '.results[] | select(.mark == \"pass\")' FILE",
+  "does": "Show only the matching entries of JSON",
+  "day": 192
+ },
+ {
+  "command": "jq . settings.json",
+  "does": "Check that a JSON file has no mistakes",
+  "day": 193
+ },
+ {
+  "command": "find bots -type f | sort",
+  "does": "List all files in a folder, sorted",
+  "day": 193
+ },
+ {
+  "command": "git diff --shortstat v1 v2",
+  "does": "Count the changes between two versions",
+  "day": 198
+ },
+ {
+  "command": "python3 -m venv venv",
+  "does": "Make a clean Python environment",
+  "day": 198
+ },
+ {
+  "command": "git -C FOLDER grep -n \"TEXT\"",
+  "does": "Search a project without going there",
+  "day": 207
+ },
+ {
+  "command": "git log --all -p",
+  "does": "Show every change in all commits",
+  "day": 207
+ },
+ {
+  "command": "git rm --cached FILE",
+  "does": "Remove a file from Git, keep it",
+  "day": 207
+ },
+ {
+  "command": "git check-ignore -v FILE",
+  "does": "Show which rule hides a file",
+  "day": 207
+ },
+ {
+  "command": "git ls-files",
+  "does": "List all files that Git follows",
+  "day": 207
+ },
+ {
+  "command": "git archive HEAD | tar -x -C FOLDER",
+  "does": "Copy the newest files without the history",
+  "day": 207
+ },
+ {
+  "command": "env -i HOME=/tmp/newuser PATH=/usr/bin:/bin bash",
+  "does": "Start a shell without your own settings",
+  "day": 208
+ },
+ {
+  "command": "ffmpeg -ss 1 -t 3 -i test.mp4 cut.mp4",
+  "does": "Cut a part out of a video",
+  "day": 209
+ },
+ {
+  "command": "ffprobe -show_entries format=duration FILE",
+  "does": "Show the length of a video",
+  "day": 209
+ },
+ {
   "command": "chmod 700 folder",
   "does": "Let only yourself open a folder",
   "day": 213

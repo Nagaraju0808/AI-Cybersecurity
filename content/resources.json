@@ -218,6 +218,14 @@
    "note": "Shows the file format and how to load and save it."
   },
   {
+   "topic": "Nmap",
+   "site": "Nmap script page: ftp-vsftpd-backdoor",
+   "url": "https://nmap.org/nsedoc/scripts/ftp-vsftpd-backdoor.html",
+   "weeks": "29",
+   "cost": "unknown",
+   "note": "A trusted source to check an AI answer about vsftpd 2.3.4."
+  },
+  {
    "topic": "Certificates",
    "site": "PortSwigger BSCP",
    "url": "https://portswigger.net/web-security/certification",
