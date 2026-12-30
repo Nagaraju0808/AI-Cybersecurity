@@ -18,6 +18,12 @@ const marked = new Marked({
     code({ text, lang = '' }) {
       const [kind, ...rest] = lang.split(/\s+/)
       const info = rest.join(' ')
+      // ```diagram 010 : the first line is the caption, the next lines describe the picture for a screen reader.
+      if (kind === 'diagram') {
+        const [caption, ...more] = text.split('\n')
+        const svg = (end: string) => readFileSync(resolve(root, 'diagrams', `${info}${end}.svg`), 'utf8').trim()
+        return `<figure class="diagram" role="group" aria-label="${esc(caption)}"><div class="wide">${svg('')}</div><div class="small">${svg('-small')}</div><p class="sr">${esc(more.join(' '))}</p><figcaption>${esc(caption)}</figcaption></figure>`
+      }
       const file = /file=(\S+)/.exec(info)?.[1].split('/').pop()
       const pre = `<pre tabindex="0"><code>${esc(text)}</code></pre>`
       if (kind === 'output')
