@@ -467,4 +467,54 @@ div.project-head { display: grid; grid-template-columns: minmax(0, 1fr) 190px; g
   .option { align-items: flex-start; flex-direction: column; gap: 2px; }
   .dialog-body { padding: 20px; }
 }
+
+/* badges */
+.badge { display: block; width: 100%; height: auto; overflow: visible; }
+.badge .seal { fill: var(--empty); stroke: var(--empty); stroke-width: 5; stroke-linejoin: round; } .badge .ribbon { fill: var(--empty); } .badge .field { fill: var(--surface); }
+.badge text { font: 700 19px var(--display); fill: var(--text); }
+.badge:not([data-on]) .art { filter: grayscale(1); opacity: .4; }
+.badge[data-on] .seal { fill: var(--deep); stroke: var(--deep); } .badge[data-on] .ribbon { fill: var(--shade); } .badge[data-on] text { fill: #fff; }
+.badge[data-on] .field { fill: var(--deep); stroke: var(--pop); stroke-width: 3; }
+:root[data-theme="dark"] .badges .badge[data-on] .ribbon { fill: color-mix(in srgb, var(--deep) 60%, #fff); }
+.badges > ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 8px; }
+.badges > ul > li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; }
+.badges b { display: block; font-size: 17px; line-height: 1.3; } .badges small { color: var(--muted); }
+.badges ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .badges ol li { width: 40px; }
+.cheer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 48px; padding: 28px 36px; border-radius: 28px; background: var(--deep); color: #fff; }
+.cheer h2 { font: 750 30px/1.1 var(--display); letter-spacing: -.02em; margin-bottom: 8px; } .cheer p { font-size: 18px; } .cheer a { color: #fff; } .cheer :focus-visible { outline-color: #fff; } .cheer p + p { margin-top: 6px; }
+.cheer .stage-art { position: relative; display: grid; place-items: center; min-width: 112px; min-height: 112px; }
+.cheer .tick { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--pop); color: var(--shade); } .cheer .tick .check { width: 48px; height: 48px; }
+.cheer .won { display: flex; align-items: center; gap: 14px; } .cheer .won .badge { width: 104px; } .cheer .won .badge:first-child:not(:last-child) { width: 72px; }
+.cheer .badge[data-on] .seal { fill: var(--shade); stroke: var(--pop); } .cheer .badge[data-on] .ribbon { fill: var(--pop); }
+.cheer .bits { position: absolute; inset: 0; pointer-events: none; } .cheer .bits i { display: none; }
+.cheer + .finish-row { margin-top: 20px; }
+@media (max-width: 760px) {
+  .badges > ul { grid-template-columns: 1fr; gap: 24px; } .badges > ul > li { grid-template-columns: 70px minmax(0, 1fr); gap: 14px; } .badges ol { gap: 5px; } .badges ol li { width: 36px; }
+  .cheer { grid-template-columns: 1fr; justify-items: start; gap: 14px; padding: 22px 20px; border-radius: 24px; } .cheer h2 { font-size: 26px; }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cheer { animation: rise .35s ease-out both; }
+  .cheer .tick, .cheer .won .badge { animation: pop .55s .12s cubic-bezier(.3, 1.5, .5, 1) both; } .cheer .won .badge + .badge { animation-delay: .4s; }
+  .cheer .tick path { stroke-dasharray: 16; animation: draw .35s .4s ease-out both; }
+  .cheer .bits i { display: block; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 3px; background: var(--pop); opacity: 0; animation: fly .9s .25s ease-out; }
+  .cheer .bits i:nth-child(3n) { background: #fff; border-radius: 50%; } .cheer .bits i:nth-child(3n + 1) { width: 7px; height: 14px; }
+  .cheer .bits i:nth-child(1) { --x: 69px; --y: 12px; }
+  .cheer .bits i:nth-child(2) { --x: 73px; --y: 45px; }
+  .cheer .bits i:nth-child(3) { --x: 32px; --y: 52px; }
+  .cheer .bits i:nth-child(4) { --x: 2px; --y: 74px; }
+  .cheer .bits i:nth-child(5) { --x: -29px; --y: 53px; }
+  .cheer .bits i:nth-child(6) { --x: -71px; --y: 48px; }
+  .cheer .bits i:nth-child(7) { --x: -68px; --y: 14px; }
+  .cheer .bits i:nth-child(8) { --x: -90px; --y: -15px; }
+  .cheer .bits i:nth-child(9) { --x: -56px; --y: -35px; }
+  .cheer .bits i:nth-child(10) { --x: -42px; --y: -66px; }
+  .cheer .bits i:nth-child(11) { --x: -2px; --y: -58px; }
+  .cheer .bits i:nth-child(12) { --x: 38px; --y: -67px; }
+  .cheer .bits i:nth-child(13) { --x: 54px; --y: -37px; }
+  .cheer .bits i:nth-child(14) { --x: 89px; --y: -18px; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes draw { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes fly { 0% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg); } }

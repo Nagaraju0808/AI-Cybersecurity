@@ -59,6 +59,7 @@ export function Help() {
       <Topic id="track">
         <ul>
           <li><Link to="/">Home</Link> shows the days done, this week, this month and your last quiz.</li>
+          <li><b>Your badges</b> on Home: finish every day of a week or a month to get its badge. There is no time limit, and a break never takes a badge away. If you press Undo on a day, its badge goes until you finish that day again.</li>
           <li><Link to="/roadmap">Roadmap</Link> shows every week and month.</li>
           <li><Link to="/projects">Projects</Link> has the steps of your three projects. Tick each step and save your GitHub link.</li>
           <li><Link to="/notes">Notes</Link> shows and searches all your notes.</li>

@@ -2,6 +2,7 @@ import { lessons, type Lesson } from 'virtual:course'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { Art } from '../components/art.tsx'
+import { Cheer } from '../components/badges.tsx'
 import { NoteBox } from '../components/NoteBox.tsx'
 import { Quiz } from '../components/Quiz.tsx'
 import { Check, Html, SafetyBox, StopButton, Text } from '../components/ui.tsx'
@@ -20,7 +21,9 @@ function LessonView({ n }: { n: number }) {
   const d = day(n)
   const [lesson, setLesson] = useState<Lesson | null>(null)
   const [failed, setFailed] = useState(false)
-  const isDone = doneDays(store).has(n)
+  const done = doneDays(store)
+  const isDone = done.has(n)
+  const [cheer, setCheer] = useState(false)
   const doneAt = store.get('day_progress', `day-${n}`)?.done_at
 
   useEffect(() => { if (d.full) lessons[n]().then((m) => setLesson(m.default), () => setFailed(true)) }, [n])
@@ -38,6 +41,7 @@ function LessonView({ n }: { n: number }) {
 
   const mark = () => {
     setDone(store, n, !isDone)
+    setCheer(!isDone)
     if (!isDone && !settings(store).startDate) saveSetting(store, 'main', { start_date: iso(new Date()) })
   }
   return (
@@ -71,9 +75,10 @@ function LessonView({ n }: { n: number }) {
             {p.body}
           </section>
         ))}
+        {isDone && cheer && <Cheer n={n} done={done} />}
         {ready && <section className="finish-row" aria-label="Finish the day">
           {isDone
-            ? <p className="is-done" role="status"><Check /><b>Day {n} is done</b>{doneAt && <span> on {nice(doneAt)}</span>}</p>
+            ? <p className="is-done" role={cheer ? undefined : 'status'}><Check /><b>Day {n} is done</b>{doneAt && <span> on {nice(doneAt)}</span>}</p>
             : <button type="button" className="button primary big" onClick={mark}>Mark Day {n} as done</button>}
           {isDone && <button type="button" className="button" onClick={mark}>Undo</button>}
           {!isDone && <StopButton place={{ day: n, section }} />}

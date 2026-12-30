@@ -13,6 +13,10 @@ export const daysIn = (r: { first: number; last: number }) => course.days.slice(
 
 export const doneDays = (s: Store) => new Set(s.all('day_progress').filter((p) => p.done).map((p) => p.day))
 export const nextDay = (done: Set<number>) => course.days.find((d) => !done.has(d.day))?.day ?? null
+/** How many days of a week or month are still open. A badge is earned when it reaches 0, and Undo takes it back. */
+export const leftIn = (done: Set<number>, r: { first: number; last: number }) => daysIn(r).filter((d) => !done.has(d.day)).length
+export const allDone = (done: Set<number>, r: { first: number; last: number }) => leftIn(done, r) === 0
+export const dayWord = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`
 export const lastQuiz = (s: Store, n?: number) =>
   s.all('quiz_results').filter((q) => n === undefined || q.day === n).sort((a, b) => b.taken_at.localeCompare(a.taken_at))[0]
 

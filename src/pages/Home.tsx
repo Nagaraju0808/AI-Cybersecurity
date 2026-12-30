@@ -1,6 +1,8 @@
 import course from 'virtual:course'
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Art } from '../components/art.tsx'
+import { Badges } from '../components/badges.tsx'
 import { Check, resume, StopButton, Text } from '../components/ui.tsx'
 import { day, daysIn, doneDays, finishDate, fromIso, HOURS, iso, lastQuiz, monthOf, nextDay, nice, TOTAL, WEEK_HOURS, weekOf } from '../lib/plan.ts'
 import { settings, useStore } from '../lib/session.tsx'
@@ -9,7 +11,9 @@ const NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
 
 export function Home() {
   const store = useStore()
-  const flash = useLocation().state as { stopped?: string } | null
+  const at = useLocation()
+  const flash = at.state as { stopped?: string } | null
+  useEffect(() => { if (at.hash) document.getElementById(at.hash.slice(1))?.scrollIntoView() }, [at.hash])
   const s = settings(store)
   const done = doneDays(store)
   const n = nextDay(done)
@@ -80,6 +84,7 @@ export function Home() {
             <p className="muted">{done.size === TOTAL ? 'Every day is done.' : away ? 'The plan waits for you.' : <>{s.startDate && fromIso(s.startDate) > now ? `You start on ${nice(s.startDate)}. ` : ''}At one lesson a day, you finish on {nice(finishDate(TOTAL - done.size, s.startDate))}.</>}</p>
           </div>
         </section>
+        <Badges done={done} />
         {month && <section className="panel full aim-panel">
           <h2>What you are working towards</h2>
           <p className="lead">{month.aim}</p>
