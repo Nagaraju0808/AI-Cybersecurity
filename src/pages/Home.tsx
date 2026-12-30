@@ -1,6 +1,7 @@
 import course from 'virtual:course'
 import { Link, useLocation } from 'react-router-dom'
-import { Bar, resume, StopButton, Text } from '../components/ui.tsx'
+import { Art } from '../components/art.tsx'
+import { Check, resume, StopButton, Text } from '../components/ui.tsx'
 import { day, daysIn, doneDays, finishDate, fromIso, HOURS, iso, lastQuiz, monthOf, nextDay, nice, TOTAL, WEEK_HOURS, weekOf } from '../lib/plan.ts'
 import { settings, useStore } from '../lib/session.tsx'
 
@@ -30,61 +31,66 @@ export function Home() {
 
   return (
     <div className="page home">
-      <header className="greeting">
-        <h1>{title[0].toUpperCase() + title.slice(1)}</h1>
-        <p>{NAMES[now.getDay()]}, {nice(now)}. {away ? 'No study is planned.' : sunday ? 'This is your 5-hour day.' : 'This is a 2-hour day.'}</p>
-      </header>
-      {flash?.stopped === 'today' && !away && <p className="notice" role="status">Stopped for today. Your place is saved.</p>}
-
-      <div className="grid">
-        {away ? (
-          <section className="panel wide">
-            <h2>{s.status === 'paused' ? 'On a break' : 'Course stopped'}</h2>
+      <section className="band hero" aria-labelledby="hello">
+        <div className="hero-text">
+          <p>{NAMES[now.getDay()]}, {nice(now)}. {away ? 'No study is planned.' : sunday ? 'This is your 5-hour day.' : 'This is a 2-hour day.'}</p>
+          <h1 id="hello">{title[0].toUpperCase() + title.slice(1)}</h1>
+          {away ? <>
             <p className="lead">Your {done.size} completed {done.size === 1 ? 'day' : 'days'} and all your notes are safe. Nothing counts against you.</p>
             <dl className="facts">
               {s.since && <div><dt>Since</dt><dd>{nice(s.since)}</dd></div>}
               {s.resumeOn && <div><dt>Back on</dt><dd>{nice(s.resumeOn)}</dd></div>}
               {s.reason && <div><dt>Reason</dt><dd>{s.reason}</dd></div>}
             </dl>
-            <div className="actions"><button type="button" className="button primary" onClick={() => resume(store)}>Start again{lesson && ` from Day ${lesson.day}`}</button></div>
-          </section>
-        ) : lesson ? (
-          <section className="panel wide">
-            <h2>{placed ? 'Continue where you stopped' : 'Next task'}</h2>
-            <p className="lead">Day {lesson.day}: <Text>{lesson.learn}</Text></p>
+            <div className="actions"><button type="button" className="button primary big" onClick={() => resume(store)}>Start again{lesson && ` from Day ${lesson.day}`}</button></div>
+          </> : lesson ? <>
+            <p className="lead"><Text>{lesson.learn}</Text></p>
             <dl className="facts">
               {lesson.practise && <div><dt>Practice</dt><dd><Text>{lesson.practise}</Text></dd></div>}
               <div><dt>Result</dt><dd><Text>{lesson.result}</Text></dd></div>
             </dl>
             {!lesson.full && <p className="soon">Full lesson coming soon</p>}
-            <div className="actions"><Link className="button primary" to={to}>{done.size || placed ? 'Continue' : 'Start'} Day {lesson.day}</Link><StopButton /></div>
-          </section>
-        ) : (
-          <section className="panel wide"><h2>Finished</h2><p className="lead">You completed the whole plan. You can open any lesson again from the roadmap.</p><div className="actions"><Link className="button primary" to="/roadmap">Open the roadmap</Link></div></section>
-        )}
+            <div className="actions"><Link className="button primary big" to={to}>{done.size || placed ? 'Continue' : 'Start'} Day {lesson.day}</Link><StopButton /></div>
+            {flash?.stopped === 'today' ? <p role="status">Stopped for today. Your place is saved.</p> : placed && <p>You go back to the place where you stopped.</p>}
+          </> : <>
+            <p className="lead">You completed the whole plan. You can open any lesson again from the roadmap.</p>
+            <div className="actions"><Link className="button primary big" to="/roadmap">Open the roadmap</Link></div>
+          </>}
+        </div>
+        <Art month={month ? month.month : 8} />
+        {week && <nav className="week-strip" aria-label={`Days of Week ${week.week}`}>
+          <b>Week {week.week}: {week.title}</b>
+          <ol>{daysIn(week).map((d) => <li key={d.day}><Link to={`/day/${d.day}`} data-s={done.has(d.day) ? 'done' : d.day === show ? 'next' : undefined} aria-label={`Day ${d.day}${done.has(d.day) ? ', done' : d.day === show ? ', next' : ''}`}>{done.has(d.day) ? <Check /> : d.day}</Link></li>)}</ol>
+        </nav>}
+      </section>
 
-        <section className="panel side">
-          <h2>Progress</h2>
-          <p className="figure">{done.size}<span> of {TOTAL} days</span></p>
-          <Bar value={done.size} max={TOTAL} label="Whole plan" />
-          <dl className="numbers">
-            {week && <div><dt>Week {week.week}</dt><dd>{count(week)} of {week.last - week.first + 1}</dd></div>}
-            {month && <div><dt>Month {month.month}</dt><dd>{count(month)} of {month.last - month.first + 1}</dd></div>}
-            <div><dt>Last quiz</dt><dd>{quiz ? `${quiz.score} of ${quiz.total}` : '–'}</dd></div>
-          </dl>
+      <div className="grid">
+        <section className="panel full progress">
+          <div>
+            <h2>Your progress</h2>
+            <p className="figure">{done.size}<span> of {TOTAL} days</span></p>
+            <dl className="numbers">
+              {week && <div><dt>Week {week.week}</dt><dd>{count(week)} of {week.last - week.first + 1}</dd></div>}
+              {month && <div><dt>Month {month.month}</dt><dd>{count(month)} of {month.last - month.first + 1}</dd></div>}
+              <div><dt>Last quiz</dt><dd>{quiz ? `${quiz.score} of ${quiz.total}` : '–'}</dd></div>
+            </dl>
+          </div>
+          <div>
+            <DayMap done={done} next={show} />
+            <p className="muted">{done.size === TOTAL ? 'Every day is done.' : away ? 'The plan waits for you.' : <>{s.startDate && fromIso(s.startDate) > now ? `You start on ${nice(s.startDate)}. ` : ''}At one lesson a day, you finish on {nice(finishDate(TOTAL - done.size, s.startDate))}.</>}</p>
+          </div>
         </section>
-
-        <section className="panel full">
-          <h2>All 240 days</h2>
-          <DayMap done={done} next={show} />
-          <p className="muted">{done.size === TOTAL ? 'Every day is done.' : away ? 'The plan waits for you.' : <>{s.startDate && fromIso(s.startDate) > now ? `You start on ${nice(s.startDate)}. ` : ''}At one lesson a day, you finish on {nice(finishDate(TOTAL - done.size, s.startDate))}.</>}</p>
-        </section>
+        {month && <section className="panel full aim-panel">
+          <h2>What you are working towards</h2>
+          <p className="lead">{month.aim}</p>
+          <Link to="/roadmap">See all 8 months</Link>
+        </section>}
 
         <section className="panel half">
           <h2>Your week: {WEEK_HOURS} hours</h2>
           <ul className="hours">
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-              <li key={d} data-today={d === now.getDay()}><span>{NAMES[d]}</span><i className={`h${HOURS[d]}`} /><b>{HOURS[d]} hours</b></li>
+              <li key={d} data-today={d === now.getDay()}><b>{HOURS[d]} h</b><i className={`h${HOURS[d]}`} /><span><span className="sr">{NAMES[d]}</span><span aria-hidden="true">{NAMES[d].slice(0, 3)}</span></span></li>
             ))}
           </ul>
         </section>
@@ -110,7 +116,7 @@ function DayMap({ done, next }: { done: Set<number>; next: number | null }) {
       {course.months.map((m) => {
         const weeks = course.weeks.filter((w) => w.month === m.month)
         return (
-          <div key={m.month} className={`map-month w${weeks.length}`}>
+          <div key={m.month} className={`map-month w${weeks.length}`} data-month={m.month}>
             <div className="map-weeks">{weeks.map((w) => <div key={w.week}>{daysIn(w).map((d) => <i key={d.day} data-s={done.has(d.day) ? 'done' : d.day === next ? 'next' : undefined} />)}</div>)}</div>
             <span><span className="month-word">Month </span>{m.month}</span>
           </div>

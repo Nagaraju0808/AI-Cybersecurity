@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import projects from '../../content/projects.json'
+import { Tile } from '../components/art.tsx'
 import { Bar, Text } from '../components/ui.tsx'
 import { day } from '../lib/plan.ts'
 import { GITHUB } from '../lib/schema.ts'
@@ -16,9 +17,8 @@ export function Projects() {
         const id = (d: number) => `${p.id}-day-${d}`
         const n = p.days.filter((d) => store.get('checklist_items', id(d))?.done).length
         return (
-          <section key={p.id} className="panel project">
-            <h2>Project {i + 1}: {p.title}</h2>
-            <p>{p.about}</p>
+          <section key={p.id} className="project" data-month={[4, 6, 7][i]}>
+            <div className="band project-head"><div><h2>Project {i + 1}: {p.title}</h2><p>{p.about}</p></div><Tile month={[4, 6, 7][i]} /></div>
             <div className="bar-row"><Bar value={n} max={p.days.length} label={`Project ${i + 1}`} /><span className="tally">{n} of {p.days.length} steps</span></div>
             <LinkBox id={p.id} />
             <ul className="ticks">

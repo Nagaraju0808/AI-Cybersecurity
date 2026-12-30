@@ -1,6 +1,7 @@
 import { lessons, type Lesson } from 'virtual:course'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { Art } from '../components/art.tsx'
 import { NoteBox } from '../components/NoteBox.tsx'
 import { Quiz } from '../components/Quiz.tsx'
 import { Check, Html, SafetyBox, StopButton, Text } from '../components/ui.tsx'
@@ -41,13 +42,17 @@ function LessonView({ n }: { n: number }) {
   }
   return (
     <div className="page lesson">
-      <article>
-        <header>
-          <div className="top"><p className="muted"><Link to="/roadmap">Month {d.month}, Week {d.week}</Link></p>{!isDone && <StopButton className="button small stop-top" place={{ day: n, section }} />}</div>
+      <ReadBar />
+      <header className="band lesson-head">
+        <div>
+          <div className="top"><p><Link to="/roadmap">Month {d.month}, Week {d.week}</Link></p>{!isDone && <StopButton className="button small stop-top" place={{ day: n, section }} />}</div>
           <h1>Day {n}: <Text>{d.learn}</Text></h1>
           {lesson && <section aria-labelledby="goal" className="goal"><h2 id="goal">Goal for today</h2><p>{lesson.goal}</p></section>}
-          {d.safety && <SafetyBox />}
-        </header>
+        </div>
+        <Art month={d.month} />
+      </header>
+      <article>
+        {d.safety && <SafetyBox />}
         {!d.full && (
           <section className="panel outline">
             <p className="soon">Full lesson coming soon</p>
@@ -89,6 +94,21 @@ function LessonView({ n }: { n: number }) {
       )}
     </div>
   )
+}
+
+/** Shows how much of the lesson is behind the reader. */
+function ReadBar() {
+  const bar = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const read = () => {
+      const all = document.documentElement.scrollHeight - innerHeight
+      bar.current?.style.setProperty('transform', `scaleX(${all > 0 ? Math.min(scrollY / all, 1) : 0})`)
+    }
+    read()
+    addEventListener('scroll', read, { passive: true })
+    return () => removeEventListener('scroll', read)
+  }, [])
+  return <div className="read-bar" aria-hidden="true"><div ref={bar} /></div>
 }
 
 /** Knows which part is on the screen, and remembers it so "Continue" can return to it. */

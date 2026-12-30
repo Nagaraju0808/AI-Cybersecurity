@@ -1,6 +1,8 @@
+import course from 'virtual:course'
 import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes, useLocation, Link } from 'react-router-dom'
-import { doneDays, nextDay } from './lib/plan.ts'
+import { Icon } from './components/art.tsx'
+import { day, doneDays, nextDay, TOTAL } from './lib/plan.ts'
 import { settings, useSession, useStore } from './lib/session.tsx'
 import { Help } from './pages/Help.tsx'
 import { Home } from './pages/Home.tsx'
@@ -40,20 +42,22 @@ function Shell() {
   }, [theme])
 
   const nav = [['/', 'Home'], ['/roadmap', 'Roadmap'], [`/day/${next ?? 240}`, 'Lesson'], ['/projects', 'Projects'], ['/notes', 'Notes'], ['/resources', 'Resources'], ['/jobs', 'Jobs'], ['/settings', 'Settings'], ['/help', 'Help']]
+  // The site takes the colour of the month on the screen: the open lesson, or the next one.
+  const open = Number(/^\/day\/(\d+)$/.exec(pathname)?.[1])
+  const week = Number(/^\/week\/(\d+)\//.exec(pathname)?.[1])
+  const month = week ? course.weeks[week - 1]?.month : day(open >= 1 && open <= TOTAL ? open : next ?? TOTAL).month
+  const here = (label: string) => label === 'Lesson' && /^\/(day|week)\//.test(pathname)
   return (
-    <div className="app">
+    <div className="app" data-month={month ?? 1}>
       <a className="skip" href="#main">Skip to the page</a>
       <header className="sidebar" data-open={menu}>
         <div className="brand-row">
           <Link to="/" className="brand"><Mark /><span>AI + Cybersecurity</span></Link>
-          <button type="button" className="button menu-button" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
+          {menu && <button type="button" className="button small menu-button" onClick={() => setMenu(false)}>Close</button>}
         </div>
         <div className="menu" id="nav">
           <nav aria-label="Main">
-            {nav.map(([to, label]) => {
-              const here = label === 'Lesson' && /^\/(day|week)\//.test(pathname)
-              return <NavLink key={label} to={to} end={to === '/'} className={here ? 'active' : undefined} aria-current={here ? 'page' : undefined}>{label}</NavLink>
-            })}
+            {nav.map(([to, label]) => <NavLink key={label} to={to} end={to === '/'} className={here(label) ? 'active' : undefined} aria-current={here(label) ? 'page' : undefined}><Icon name={label} />{label}</NavLink>)}
           </nav>
           <SyncStatus />
         </div>
@@ -74,6 +78,10 @@ function Shell() {
           <Route path="*" element={<div className="page"><h1>Page not found</h1><p><Link to="/">Go to Home</Link></p></div>} />
         </Routes>
       </main>
+      <nav className="tabs" aria-label="Quick menu">
+        {nav.filter(([, l]) => ['Home', 'Roadmap', 'Lesson', 'Notes'].includes(l)).map(([to, label]) => <NavLink key={label} to={to} end={to === '/'} onClick={() => setMenu(false)} className={here(label) ? 'active' : undefined} aria-current={here(label) ? 'page' : undefined}><Icon name={label} />{label}</NavLink>)}
+        <button type="button" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}><Icon name="More" />More</button>
+      </nav>
     </div>
   )
 }

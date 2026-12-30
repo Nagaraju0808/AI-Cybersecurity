@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import course from 'virtual:course'
+import { Tile } from '../components/art.tsx'
 import { supabase } from '../lib/supabase.ts'
 
 export function SignIn() {
@@ -13,7 +15,9 @@ export function SignIn() {
     if (error) setError(error.code === 'invalid_credentials' ? 'The email or password is not correct. Check both and try again.' : error.status && error.status < 500 ? error.message : 'Could not reach the server. Check your internet and try again.')
   }
   return (
-    <main className="signin">
+    <main className="signin" data-month="1">
+      <div className="wall" aria-hidden="true">{course.months.map((m) => <figure key={m.month} data-month={m.month}><Tile month={m.month} /><figcaption>{m.title}</figcaption></figure>)}</div>
+      <div className="signin-box">
       <h1>AI + Cybersecurity course</h1>
       <p>240 days, one lesson at a time. Sign in to see your progress on your phone and laptop.</p>
       <form onSubmit={submit}>
@@ -23,6 +27,7 @@ export function SignIn() {
         <button className="button primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
       <p className="muted">There is no public sign-up. The course owner makes your account.</p>
+      </div>
     </main>
   )
 }
