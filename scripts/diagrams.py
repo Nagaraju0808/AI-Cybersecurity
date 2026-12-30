@@ -356,14 +356,14 @@ def isolate(w):
     return s, 226 if w > 400 else 472
 both('110', isolate)
 def attention(w):
-    s = ''; size = 22 if w > 400 else 13.5
+    s = ''; size = 22 if w > 400 else 14
     for r, (words, a, b, note) in enumerate(((['The', 'bank', 'closed', 'my', 'account'], 1, 4, 'account: so it is about money'), (['We', 'sat', 'on', 'the', 'bank', 'of', 'the', 'river'], 4, 7, 'river: so it is about land'))):
         W = [width(t, size, True) + (16 if i in (a, b) else 2) for i, t in enumerate(words)]; g = min(12, (w - sum(W)) / (len(W) - 1)) if w > 400 else 4; x = 0; X = []
         y = r * 150 + 46
         for i, t in enumerate(words):
             c = 'a' if i == a else 'dark' if i == b else None
             if c: s += box(x, y, W[i], 38, c, 9)
-            s += f'<text class="b {"on" if c else ""}" style="font-size:{size}px" text-anchor="middle" x="{x + W[i] / 2:.1f}" y="{y + 26}">{t}</text>'; X.append(x + W[i] / 2); x += W[i] + g
+            s += f'<text class="b {"on" if c else ""} {"big" if w > 400 else "s"}" text-anchor="middle" x="{x + W[i] / 2:.1f}" y="{y + 26}">{t}</text>'; X.append(x + W[i] / 2); x += W[i] + g
         s += f'<path class="l" d="M{X[b]:.0f} {y - 6}C{X[b]:.0f} {y - 44} {X[a]:.0f} {y - 44} {X[a]:.0f} {y - 8}M{X[a] - 7:.0f} {y - 15}l7 9 7-9"/>' + text(0, y + 62, note)
     return s, 262
 both('117', attention)
