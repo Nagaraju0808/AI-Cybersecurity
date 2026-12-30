@@ -244,14 +244,15 @@ summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
 /* diagrams: the wide drawing on a laptop, the tall one on a phone */
 .diagram { container-type: inline-size; padding: 24px; border-radius: 20px; background: var(--surface); }
-.prose > .diagram { margin-block: 28px; }
+.prose > .diagram { margin-block: 28px; } #practice .diagram { padding: 0; border-radius: 0; background: none; }
 .diagram svg { display: block; width: 100%; height: auto; } .diagram .small { max-width: 340px; margin: 0 auto; }
 .diagram .wide { display: none; } @container (min-width: 560px) { .diagram .wide { display: block; } .diagram .small { display: none; } }
 .diagram figcaption { margin-top: 18px; font-size: 16px; line-height: 1.5; font-weight: 500; }
 .diagram text { fill: var(--text); font: 15px var(--font); } .diagram .b { font-weight: 650; } .diagram .s { font-size: 14px; } .diagram .h { font: 750 19px var(--display); } .diagram .m { font: 14px var(--mono); }
 .diagram .n { fill: var(--raised); } .diagram .a { fill: var(--deep); } .diagram .q { fill: var(--active); } .diagram .dark { fill: #26302e; } .diagram .bad { fill: #b42318; } .diagram .good { fill: #1b6b3a; } .diagram .top { stroke: var(--surface); stroke-width: 3; }
 .diagram .on, .diagram .onbad { fill: #fff; }
-.diagram .i { fill: var(--accent); } .diagram .j { fill: var(--raised); } .diagram :is(.a, .dark) + g .i { fill: #fff; } .diagram .a + g .j { fill: var(--deep); }
+.diagram .i { fill: var(--accent); } .diagram .j { fill: var(--raised); } .diagram :is(.a, .dark, .bad, .good) + g .i { fill: #fff; } .diagram .a + g .j { fill: var(--deep); } .diagram .good + g .j { fill: #1b6b3a; }
+.diagram .mm { font: 700 24px var(--mono); } .diagram .hit { fill: var(--text); } .diagram .surf { fill: var(--surface); } .diagram .mute { fill: color-mix(in srgb, var(--accent) 45%, var(--raised)); } .diagram .lx { fill: none; stroke: var(--text); stroke-width: 5; stroke-linecap: round; }
 .diagram .l, .diagram .lbad { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .diagram .lbad { stroke: #b42318; } [data-theme="dark"] .diagram .lbad { stroke: #ff8a7d; }
 
 /* lists */
